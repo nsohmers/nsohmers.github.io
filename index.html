@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nikolai Sohmers</title>
+    <meta
+      name="description"
+      content="Nikolai Sohmers. Projects, experience, and what I'm doing now."
+    />
+    <script>
+      try {
+        const theme = localStorage.getItem("site-theme");
+        if (theme === "light" || theme === "dark")
+          document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        console.warn("Could not read the theme preference.", error);
+      }
+    </script>
+    <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link
+      rel="icon"
+      href="assets/favicon.png"
+      type="image/png"
+      sizes="192x192"
+    />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/eb-garamond.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/alegreya-sc-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="tabs.css" />
+    <link rel="stylesheet" href="engraving.css" />
+    <meta
+      name="htmx-config"
+      content='{"historyEnabled":false,"includeIndicatorStyles":false}'
+    />
+    <script src="js/htmx.min.js" defer></script>
+    <script type="module" src="js/tabs.js"></script>
+    <script type="module" src="js/engraving.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <canvas id="engraving" class="engraving" aria-hidden="true"></canvas>
+    <main>
+      <div class="top-bar">
+        <button
+          id="theme-tab"
+          class="theme-tab"
+          type="button"
+          aria-label="Switch color theme"
+        >
+          <span class="theme-mark" aria-hidden="true">&gt;_</span>
+          <span id="theme-label">light mode</span>
+        </button>
+        <label class="bar-toggle motion-toggle" for="genie-motion">
+          <input id="genie-motion" type="checkbox" />
+          <span>scroll effect</span>
+        </label>
+      </div>
+      <header class="intro">
+        <h1>Nikolai Sohmers</h1>
+        <div class="byline">
+          <p class="tagline">student &amp; developer · bay area</p>
+          <nav class="socials" aria-label="Social links">
+            <a href="https://github.com/nsohmers" aria-label="GitHub">
+              <svg aria-hidden="true">
+                <use href="assets/icons.svg#github" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/nsohmers"
+              aria-label="LinkedIn"
+            >
+              <svg aria-hidden="true">
+                <use href="assets/icons.svg#linkedin" />
+              </svg>
+            </a>
+            <a href="mailto:nsohmers@ucsb.edu" aria-label="Email">
+              <svg aria-hidden="true">
+                <use href="assets/icons.svg#email" />
+              </svg>
+            </a>
+            <a href="assets/cv.pdf" aria-label="CV">
+              <svg aria-hidden="true"><use href="assets/icons.svg#cv" /></svg>
+            </a>
+          </nav>
+        </div>
+        <figure class="profile-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="
+                assets/photo-640.webp   640w,
+                assets/photo-1280.webp 1280w,
+                assets/photo-1920.webp 1920w
+              "
+              sizes="(max-width: 676px) calc(100vw - 56px), 620px"
+            />
+            <img src="assets/photo.jpg" alt="Nikolai Sohmers" />
+          </picture>
+        </figure>
+        <p class="intro-text">
+          <span class="lead-in">Hi, I’m Niko.</span> I study computer science at
+          <br class="wide-only" /><span class="keep"
+            ><a href="https://www.ucsb.edu"><span>UC Santa Barbara</span></a
+            >,</span
+          >
+          where I’m part of
+          <span class="keep"
+            ><a
+              href="https://www.ucsbacm.com"
+              title="Association for Computing Machinery"
+              ><span>ACM</span></a
+            ></span
+          >
+          and the
+          <span class="keep"
+            ><a href="https://ucsbrocketry.space"
+              ><span>Gaucho Rocket Project</span></a
+            >.</span
+          ><span class="before-mark"> </span
+          ><mark
+            >I’m interested in autonomous robots, systems programming, and
+            machine&nbsp;learning.</mark
+          >
+        </p>
+      </header>
+
+      <section class="tabs" aria-label="Projects, experience, and now">
+        <div class="tab-row">
+          <div
+            class="tab-list"
+            role="tablist"
+            aria-label="Sections"
+            hx-target="#tab-panel"
+            hx-swap="innerHTML"
+            hx-sync="this:replace"
+          >
+            <a
+              class="tab"
+              id="tab-projects"
+              role="tab"
+              data-tab="projects"
+              aria-selected="true"
+              aria-controls="tab-panel"
+              href="tabs/projects.html"
+              hx-get="tabs/projects.html"
+              ><span>projects</span></a
+            >
+            <a
+              class="tab"
+              id="tab-experience"
+              role="tab"
+              data-tab="experience"
+              aria-selected="false"
+              aria-controls="tab-panel"
+              tabindex="-1"
+              href="tabs/experience.html"
+              hx-get="tabs/experience.html"
+              ><span>experience</span></a
+            >
+            <a
+              class="tab"
+              id="tab-now"
+              role="tab"
+              data-tab="now"
+              aria-selected="false"
+              aria-controls="tab-panel"
+              tabindex="-1"
+              href="tabs/now.html"
+              hx-get="tabs/now.html"
+              ><span>now</span></a
+            >
+          </div>
+        </div>
+        <div class="tab-box">
+          <div
+            class="tab-panel"
+            id="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-projects"
+          >
+            <!-- Same as tabs/projects.html; change both together. -->
+            <ul class="entries">
+              <li>
+                <time>2026</time>
+                <div>
+                  <a href="https://github.com/nsohmers/flight-control"
+                    >Rocket flight control</a
+                  >
+                  <p>
+                    porting the Gaucho Rocket Project’s flight control from
+                    Python to C for an STM32: Kalman filters, LQR, and roll
+                    control
+                  </p>
+                </div>
+              </li>
+              <li>
+                <time>2026</time>
+                <div>
+                  <a href="https://github.com/jamespeilunli/leaf-learning"
+                    >Leaf Learning</a
+                  >
+                  <p>
+                    a web app that turns a broad topic into a concept map; won
+                    Best Presentation among 15+ teams at a hackathon at Stanford
+                  </p>
+                </div>
+              </li>
+              <li>
+                <time>2025</time>
+                <div>
+                  Game piece detection
+                  <p>
+                    a YOLO model for FRC Team 971, trained to help the robot
+                    pick up game pieces; ran at 60 FPS in testing on an NVIDIA
+                    Orin
+                  </p>
+                </div>
+              </li>
+              <li>
+                <time>2024</time>
+                <div>
+                  <a
+                    href="https://github.com/maxstrid/2024-space-apps-challenge"
+                    >Quake detection</a
+                  >
+                  <p>
+                    my team’s way to find quakes in NASA data, modeling the
+                    ground as a damped string; I presented it, and we placed
+                    third of 30+
+                  </p>
+                </div>
+              </li>
+              <li>
+                <time>2024</time>
+                <div>
+                  <a href="https://github.com/nsohmers/Java-Go-Game">Go</a>
+                  <p>
+                    the board game in Java, with captures, the superko rule, and
+                    territory scoring; made for a class
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <!-- Outside #tab-panel, because htmx replaces everything in it. -->
+          <nav class="tab-pager" aria-label="Previous and next section">
+            <button type="button" data-step="-1" hidden>←<span></span></button>
+            <button type="button" data-step="1" hidden><span></span>→</button>
+          </nav>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Set in EB Garamond and Alegreya SC. Plain HTML, CSS, and JavaScript,
+          plus htmx for the tabs. No tracking.
+        </p>
+        <p>© 2026 Nikolai Sohmers</p>
+      </footer>
+    </main>
+    <canvas
+      id="engraving-genie"
+      class="engraving"
+      aria-hidden="true"
+      hidden
+    ></canvas>
+    <svg
+      id="genie-edges"
+      class="genie-edges"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <clipPath id="genie-clip">
+          <path id="genie-left" />
+          <path id="genie-right" />
+        </clipPath>
+      </defs>
+      <path id="genie-left-border" class="genie-border" />
+      <path id="genie-right-border" class="genie-border" />
+    </svg>
+  </body>
+</html>

@@ -1,0 +1,449 @@
+/* ---------- Fonts ---------- */
+/* Self-hosted: the Google Fonts build of EB Garamond has no small caps. */
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("assets/fonts/eb-garamond.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("assets/fonts/eb-garamond-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Alegreya SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/alegreya-sc-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/jetbrains-mono-italic.woff2") format("woff2");
+}
+
+/* ---------- Theme ---------- */
+:root {
+  /* js/theme.js reads the --light-* and --dark-* bg and ink colors. */
+  --light-bg: rgb(242 235 228);
+  --light-ink: #1c1a17;
+  --dark-bg: rgb(20 19 17);
+  --dark-ink: #e9e6e1;
+  --dark-name: #b0aaa0;
+  --dark-muted: #9c978f;
+  --dark-accent: #ebb565; /* golden hour */
+  --dark-highlight: #322f29;
+  --dark-rule: #77736d;
+  --dark-backdrop: #1a1917;
+
+  color-scheme: light;
+  --bg: var(--light-bg);
+  --ink: var(--light-ink);
+  --name-color: #4a453e;
+  --muted: #6b655c;
+  --accent: #8c5a0c; /* golden hour, darkened to stay readable */
+  --highlight: #e0d6c8;
+  --rule: #cbbfb1;
+  --backdrop: #e6ddd2;
+  --frame-width: 1px;
+  /* Makes the name's letters as wide as .intro. They span 7.679em, starting
+     0.046em in, both measured from the font file; dividing by slightly more
+     keeps the last S from crossing the photo's edge. */
+  --name-size: calc(100cqw / 7.686);
+  --name-start: -0.046em;
+  --name-gap: 28px;
+  --gutter: 24px;
+  --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  --display: "Alegreya SC", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--dark-bg);
+  --ink: var(--dark-ink);
+  --name-color: var(--dark-name);
+  --muted: var(--dark-muted);
+  --accent: var(--dark-accent);
+  --highlight: var(--dark-highlight);
+  --rule: var(--dark-rule);
+  --backdrop: var(--dark-backdrop);
+}
+/* Fallback for when JavaScript hasn't set data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: var(--dark-bg);
+    --ink: var(--dark-ink);
+    --name-color: var(--dark-name);
+    --muted: var(--dark-muted);
+    --accent: var(--dark-accent);
+    --highlight: var(--dark-highlight);
+    --rule: var(--dark-rule);
+    --backdrop: var(--dark-backdrop);
+  }
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--backdrop);
+}
+body {
+  margin: 0;
+  /* No background here: it would cover #engraving, which sits behind. */
+  color: var(--ink);
+  font: 450 1.25rem/1.45 var(--serif);
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+/* Links in text: a ring marks the intro's, an arrow marks the tabs', and
+   hovering tints the words but not the marks. */
+.intro-text a span,
+.tab-panel a {
+  transition: background-color 0.15s;
+}
+.intro-text a::after {
+  content: "°";
+  content: "°" / ""; /* so screen readers skip it */
+  margin-left: 0.05em;
+  font-size: 1.2em;
+  line-height: 0; /* keeps the lines evenly spaced */
+}
+/* The arrow is out of the flow, so it can't wrap without its word. */
+.tab-panel a {
+  margin-right: 0.48em; /* room for the arrow */
+}
+.tab-panel a::after {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 34 33 7M12 7H33V28' fill='none' stroke='%23000' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  width: 0.38em;
+  height: 0.38em;
+  margin: 0.24em 0 0 0.08em;
+  background: currentColor;
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+}
+@media (hover: hover) {
+  .intro-text a:hover span,
+  .tab-panel a:hover {
+    background-color: color-mix(in srgb, var(--accent) 15%, transparent);
+  }
+}
+.intro-text a:focus-visible span,
+.tab-panel a:focus-visible {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.16em;
+}
+p,
+li {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+main {
+  max-width: calc(620px + 2 * (var(--gutter) + var(--frame-width)));
+  min-height: 100vh;
+  margin: 0 auto;
+  border: solid var(--rule);
+  border-width: 1px var(--frame-width);
+  padding: 0 var(--gutter);
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  background: var(--bg);
+}
+/* ---------- Theme change ---------- */
+/* js/theme.js wipes the new theme down over a picture of the old one. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: theme-wipe 450ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes theme-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* ---------- Controls ---------- */
+.top-bar {
+  position: absolute;
+  z-index: 2;
+  inset: 0 var(--gutter) auto;
+  height: 42px;
+  display: flex;
+  justify-content: space-between;
+  font: 0.75rem/1 var(--mono);
+}
+.theme-tab,
+.bar-toggle {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 250ms ease;
+}
+.theme-tab {
+  gap: 0.6em;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+/* Touch screens keep :hover after a tap, which would leave the text bright. */
+@media (hover: hover) {
+  .theme-tab:hover,
+  .bar-toggle:hover {
+    color: var(--accent);
+  }
+}
+.theme-mark {
+  font-weight: 600;
+}
+.theme-tab:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+  /* Room for the outline to clear the text, without moving it. */
+  margin: 0 -10px;
+  border-radius: 8px;
+  padding: 0 10px;
+}
+/* ---------- Scroll effect ---------- */
+.genie-edges {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The column's side borders, bent along with its edges. */
+.genie-border {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: var(--frame-width);
+}
+.bar-toggle {
+  gap: 7px;
+  user-select: none;
+}
+.bar-toggle input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  appearance: none;
+  color: inherit;
+  cursor: pointer;
+}
+.bar-toggle input:checked {
+  background: currentColor;
+}
+.bar-toggle input:checked::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 7px;
+  margin: 0 0 0 3px;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.bar-toggle input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+/* Matches desktopPointer in js/genie-scroll.js. */
+@media not all and (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .motion-toggle {
+    display: none;
+  }
+}
+
+/* ---------- The first screen ---------- */
+.intro {
+  container-type: inline-size; /* for --name-size */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.intro h1 {
+  color: var(--name-color);
+  font: 500 var(--name-size) / 1.15 var(--display);
+  letter-spacing: 0.01em;
+  text-indent: var(--name-start);
+  /* Without this, Chromium can round letter positions to whole pixels. */
+  text-rendering: geometricPrecision;
+  /* The controls' text ends 27px down, and the letters start 0.243em into
+     this box, so --name-gap is the space you see between the two. */
+  margin: calc(27px + var(--name-gap) - 0.243 * var(--name-size)) 0 0;
+  white-space: nowrap;
+}
+/* The tagline and social icons. */
+.byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Cancels the space the name's line box leaves below its baseline. */
+  margin-top: calc(0.4rem - 0.185 * var(--name-size));
+}
+.intro p {
+  margin: 0;
+}
+.tagline {
+  color: var(--muted);
+  font-style: italic;
+}
+.socials {
+  --icon-size: 1.1rem;
+  --tap-size: 2.5rem;
+  --tap-overhang: calc((var(--icon-size) - var(--tap-size)) / 2);
+  position: relative; /* keeps the tap areas above the name's box */
+  display: flex;
+  /* Lets the tap areas spill over, so only the icons affect the layout. */
+  margin: var(--tap-overhang);
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  color: var(--muted);
+}
+/* The CV icon has empty space on its left, so this evens out the gaps. */
+.socials a:last-child {
+  margin-left: calc(-0.1875 * var(--icon-size));
+}
+.socials a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.socials a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+.socials svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: currentColor;
+}
+.lead-in {
+  font-variant-caps: all-small-caps;
+  font-synthesis-small-caps: none; /* Safari shrinks the font's own a second time */
+  font-weight: 500;
+  letter-spacing: 0.09em;
+}
+.profile-photo {
+  margin: 18px 0 32px;
+}
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: center 29%;
+  border-radius: 6px;
+}
+.intro-text {
+  font-size: 1.5625rem;
+  line-height: 1.5;
+  text-wrap: wrap; /* not the "pretty" other paragraphs get */
+}
+.intro-text .keep {
+  white-space: nowrap;
+}
+/* Keeps the highlight off the period before it. A margin on the highlight
+   would indent it whenever it starts a line. */
+.before-mark {
+  word-spacing: 5px;
+}
+.intro-text mark {
+  background: var(--highlight);
+  color: inherit;
+  /* Side padding that leaves every line on the photo's left edge. */
+  box-shadow:
+    6px 0 0 var(--highlight),
+    -6px 0 0 var(--highlight);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (max-width: 640px) {
+  .intro-text .wide-only {
+    display: none;
+  }
+}
+
+/* ---------- The rest of the page ---------- */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+footer {
+  padding: 24px 0 32px;
+  color: var(--tabs-muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+footer p {
+  margin: 0;
+}
+footer p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --name-gap: 24px;
+  }
+  .byline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .profile-photo img {
+    aspect-ratio: 2 / 1;
+  }
+  .intro-text {
+    font-size: 1.3125rem;
+  }
+}

@@ -1,0 +1,33 @@
+:root {
+  --engraving-ink: #4c4840;
+  --engraving-light: 0;
+  --engraving-page: #1a1917;
+}
+:root[data-theme="light"] {
+  --engraving-ink: #93816b;
+  --engraving-light: 1;
+  --engraving-page: #e6ddd2;
+}
+/* The same light values, for before js/theme.js has set data-theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --engraving-ink: #93816b;
+    --engraving-light: 1;
+    --engraving-page: #e6ddd2;
+  }
+}
+.engraving {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--engraving-ink);
+  background: var(--engraving-page);
+  pointer-events: none;
+}
+#engraving { z-index: -1; }
+/* The scroll effect's copy. It only shows inside the shape the effect draws. */
+#engraving-genie {
+  z-index: 2; /* the same as #genie-edges, which draws the borders on top */
+  clip-path: url(#genie-clip);
+}

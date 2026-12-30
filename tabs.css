@@ -1,0 +1,163 @@
+/* Light is the default here, as in style.css, and reuses its colors where they match. */
+:root {
+  --tabs-line: color-mix(in srgb, var(--ink) 18%, var(--bg));
+  --tabs-off: var(--bg);
+  --tabs-panel: #f9f5f0;
+  --tabs-text: var(--ink);
+  --tabs-muted: #565047;
+}
+:root[data-theme="dark"] {
+  --tabs-panel: #1c1b18;
+  --tabs-text: #ece8e1;
+  --tabs-muted: #9a948a;
+}
+/* Fallback for when JavaScript hasn't set data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --tabs-panel: #1c1b18;
+    --tabs-text: #ece8e1;
+    --tabs-muted: #9a948a;
+  }
+}
+
+.tabs {
+  --tab-h: 30px;
+  isolation: isolate;
+  margin: 39px calc(-1 * var(--gutter)) 0; /* out to the side borders */
+  color: var(--tabs-text);
+}
+.tab-row {
+  display: flex;
+  height: var(--tab-h);
+}
+.tab-list { display: flex; }
+.tabs .tab,
+.tabs .tab-cv {
+  box-sizing: border-box;
+  height: var(--tab-h);
+  font: 14px/var(--tab-h) var(--mono);
+  color: var(--tabs-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.tabs .tab {
+  position: relative;
+  z-index: 0;
+  height: calc(var(--tab-h) + 1px); /* overlaps the panel's top border */
+  padding: 0 var(--gutter); /* lines the first label up with the text */
+}
+.tabs .tab + .tab { margin-left: -8px; }
+/* The outline, with the fill 1px inside it. */
+.tabs .tab::before,
+.tabs .tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.tabs .tab::before {
+  background: var(--tabs-line);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+}
+.tabs .tab::after {
+  background: var(--tabs-off);
+  clip-path: polygon(14.6px 1px, calc(100% - 14.6px) 1px, calc(100% - 1.1px) 100%, 1.1px 100%);
+}
+.tabs .tab:hover,
+.tabs .tab-cv:hover { color: var(--accent); }
+.tabs .tab[aria-selected="true"] { color: var(--tabs-text); }
+.tabs .tab[aria-selected="true"] { z-index: 2; font-style: italic; }
+.tabs .tab[aria-selected="true"]::after {
+  bottom: -1px; /* keeps the panel's top border hidden at every zoom level */
+  background: var(--tabs-panel);
+}
+.tabs .tab:focus-visible { outline: none; }
+.tabs .tab:focus-visible span,
+.tabs .tab-cv:focus-visible {
+  outline: 2px solid var(--tabs-muted);
+  outline-offset: 3px;
+}
+.tabs .tab-cv { margin-left: auto; }
+
+.tab-box {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1; /* over the unselected tabs, under the selected one */
+  min-height: 34.35rem; /* fits the tallest tab on desktop, so the footer stays put */
+  border: solid var(--tabs-line);
+  border-width: 1px 0;
+  padding: 0 var(--gutter);
+  background: var(--tabs-panel);
+}
+.tab-panel {
+  flex: 1; /* keeps the pager at the bottom when the content is short */
+  padding: 24px 0 32px;
+}
+/* js/tabs.js sets --from, so the content slides in from the direction of travel. */
+.tab-panel > * { margin: 0; animation: tab-in .22s ease-out; }
+@keyframes tab-in {
+  from { opacity: 0; transform: translateX(var(--from, 0)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel > * { animation: none; }
+}
+.tab-panel p { margin: 0; text-wrap: pretty; }
+
+.tab-pager {
+  display: flex;
+  justify-content: space-between;
+  min-height: 43px; /* holds the row's place until js/tabs.js fills it */
+  border-top: 1px solid var(--tabs-line);
+}
+.tab-pager button {
+  all: unset;
+  box-sizing: border-box;
+  height: 43px;
+  font: 14px/43px var(--mono);
+  color: var(--tabs-muted);
+  cursor: pointer;
+  transition: color .2s;
+}
+.tab-pager button[hidden] { display: none; }
+.tab-pager [data-step="1"] { margin-left: auto; }
+.tab-pager button:hover { color: var(--tabs-text); }
+.tab-pager button:focus-visible {
+  outline: 2px solid var(--tabs-muted);
+  outline-offset: -6px;
+}
+.tab-pager [data-step="-1"] span { margin-left: 7px; }
+.tab-pager [data-step="1"] span { margin-right: 7px; }
+
+.entries { padding: 0; list-style: none; }
+.entries li {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  gap: 0 14px;
+  margin: 0;
+}
+.entries li + li { margin-top: 16px; }
+.entries time { white-space: nowrap; color: var(--tabs-muted); font-variant-numeric: oldstyle-nums; }
+.entries p {
+  color: var(--tabs-muted);
+  font-size: 1.0625rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1.4;
+}
+
+.prose p + p { margin-top: 12px; }
+.prose .note {
+  color: var(--tabs-muted);
+  font-style: italic;
+  font-variant-numeric: oldstyle-nums;
+}
+
+@media (max-width: 480px) {
+  .tab-box { min-height: 0; }
+  .entries li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .tabs { --tab-h: 36px; }
+}
