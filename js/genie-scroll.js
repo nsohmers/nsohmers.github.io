@@ -10,8 +10,7 @@ const STORAGE_KEY = "genie-scroll-enabled";
 // The panel's background stays put, so it always reaches the borders.
 const LEAVES =
   "h1, .byline, .intro > p, .profile-photo, .tab-row, .entries li, .prose p, footer p";
-const INTERACTIVE =
-  "input, textarea, select, button, [contenteditable='true']";
+const INTERACTIVE = "input, textarea, select, button, [contenteditable='true']";
 
 const MAX_PINCH = 0.06; // fraction of the page width, per side
 const SCROLL_RATE = 18; // higher catches up with the target faster
@@ -180,8 +179,7 @@ export function initGenieScroll() {
     const dt = Math.min((time - lastFrameTime) / 1000, 0.05);
     lastFrameTime = time;
 
-    currentScroll +=
-      (targetScroll - currentScroll) * approach(SCROLL_RATE, dt);
+    currentScroll += (targetScroll - currentScroll) * approach(SCROLL_RATE, dt);
     if (Math.abs(targetScroll - currentScroll) < SETTLED_PX)
       currentScroll = targetScroll;
     window.scrollTo(0, currentScroll);
@@ -221,10 +219,11 @@ export function initGenieScroll() {
     if (!enabled() || ctrlKey || metaKey || shiftKey || deltaY === 0) return;
 
     if (!frame) syncToNativeScroll();
-    const next = clamp(targetScroll + wheelPixels(event), 0, maxScroll());
-    if (next === targetScroll) return;
+
+    // fixes overscrolling from weird bounce back
     event.preventDefault();
-    scrollTo(next);
+    const next = clamp(targetScroll + wheelPixels(event), 0, maxScroll());
+    if (next !== targetScroll) scrollTo(next);
   };
 
   const handleKeydown = (event) => {
