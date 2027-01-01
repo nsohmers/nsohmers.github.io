@@ -1,9 +1,9 @@
-<!doctype html>
+ostty 1.4.0 No tracking. <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Niko (Nikolai) Sohmers | CS at UC Santa Barbara</title>
+    <title>Niko Sohmers</title>
     <meta
       name="description"
       content="Niko (Nikolai) Sohmers studies computer science at UC Santa Barbara and builds robotics, rocket flight control, and machine learning software."
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Niko (Nikolai) Sohmers" />
     <meta
       property="og:description"
-      content="CS at UC Santa Barbara. Robotics, rocket flight control, and machine learning."
+      content="CS at UC Santa Barbara. Robotics, systems programming, and machine learning."
     />
     <meta property="og:url" content="https://niko.sohmers.com/" />
     <meta
@@ -77,8 +77,13 @@
     <link rel="stylesheet" href="engraving.css" />
     <noscript>
       <style>
-        .tab-panel[hidden] { display: block; }
-        .tab-row, .tab-pager { display: none; }
+        .tab-panel[hidden] {
+          display: block;
+        }
+        .tab-row,
+        .tab-pager {
+          display: none;
+        }
       </style>
     </noscript>
     <script type="module" src="js/tabs.js"></script>
@@ -108,7 +113,12 @@
         <div class="byline">
           <p class="tagline">student &amp; developer · bay area</p>
           <nav class="socials" aria-label="Social links">
-            <a href="https://github.com/nsohmers" target="_blank" rel="noopener" aria-label="GitHub">
+            <a
+              href="https://github.com/nsohmers"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub"
+            >
               <svg aria-hidden="true">
                 <use href="assets/icons.svg#github" />
               </svg>
@@ -128,7 +138,12 @@
                 <use href="assets/icons.svg#email" />
               </svg>
             </a>
-            <a href="assets/cv.pdf" target="_blank" rel="noopener" aria-label="CV">
+            <a
+              href="assets/cv.pdf"
+              target="_blank"
+              rel="noopener"
+              aria-label="CV"
+            >
               <svg aria-hidden="true"><use href="assets/icons.svg#cv" /></svg>
             </a>
           </nav>
@@ -150,7 +165,8 @@
         <p class="intro-text">
           <span class="lead-in">Hi, I’m Niko.</span> I study computer science at
           <br class="wide-only" /><span class="keep"
-            ><a href="https://www.ucsb.edu" target="_blank" rel="noopener"><span>UC Santa Barbara</span></a
+            ><a href="https://www.ucsb.edu" target="_blank" rel="noopener"
+              ><span>UC Santa Barbara</span></a
             >,</span
           >
           where I’m part of
@@ -224,88 +240,172 @@
           -->
 
           <!-- PROJECTS -->
-          <div class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+          <div
+            class="tab-panel"
+            id="panel-projects"
+            role="tabpanel"
+            aria-labelledby="tab-projects"
+          >
             <ul class="entries">
               <li>
                 <time>2026</time>
                 <div>
-                  <a href="https://github.com/nsohmers/flight-control" target="_blank" rel="noopener">Rocket flight control</a>
-                  <p>porting the Gaucho Rocket Project’s flight control from Python to C for an STM32: Kalman filters, LQR, and roll control</p>
+                  <a
+                    href="https://github.com/nsohmers/flight-control"
+                    target="_blank"
+                    rel="noopener"
+                    >Rocket flight control</a
+                  >
+                  <p>
+                    porting the Gaucho Rocket Project’s flight control from
+                    Python to C for an STM32: Kalman filters, LQR, and roll
+                    control
+                  </p>
                 </div>
               </li>
               <li>
                 <time>2026</time>
                 <div>
-                  <a href="https://github.com/jamespeilunli/leaf-learning" target="_blank" rel="noopener">Leaf Learning</a>
-                  <p>a web app that turns a broad topic into a concept map; won Best Presentation among 15+ teams at a hackathon at Stanford</p>
+                  <a
+                    href="https://github.com/jamespeilunli/leaf-learning"
+                    target="_blank"
+                    rel="noopener"
+                    >Leaf Learning</a
+                  >
+                  <p>
+                    a web app that turns a broad topic into a concept map; won
+                    Best Presentation among 15+ teams at a hackathon at Stanford
+                  </p>
                 </div>
               </li>
               <li>
                 <time>2025</time>
                 <div>
                   Game piece detection
-                  <p>a YOLO model for FRC Team 971, trained to help the robot pick up game pieces; ran at 60 FPS in testing on an NVIDIA Orin</p>
+                  <p>
+                    a YOLO model for FRC Team 971, trained to help the robot
+                    pick up game pieces; ran at 60 FPS in testing on an NVIDIA
+                    Orin
+                  </p>
                 </div>
               </li>
               <li>
                 <time>2024</time>
                 <div>
-                  <a href="https://github.com/maxstrid/2024-space-apps-challenge" target="_blank" rel="noopener">Quake detection</a>
-                  <p>my team’s way to find quakes in NASA data, modeling the ground as a damped string; I presented it, and we placed third of 30+</p>
+                  <a
+                    href="https://github.com/maxstrid/2024-space-apps-challenge"
+                    target="_blank"
+                    rel="noopener"
+                    >Quake detection</a
+                  >
+                  <p>
+                    my team’s way to find quakes in NASA data, modeling the
+                    ground as a damped string; I presented it, and we placed
+                    third of 30+
+                  </p>
                 </div>
               </li>
               <li>
                 <time>2024</time>
                 <div>
-                  <a href="https://github.com/nsohmers/Java-Go-Game" target="_blank" rel="noopener">Go</a>
-                  <p>the board game in Java, with captures, the superko rule, and territory scoring; made for a class</p>
+                  <a
+                    href="https://github.com/nsohmers/Java-Go-Game"
+                    target="_blank"
+                    rel="noopener"
+                    >Go</a
+                  >
+                  <p>
+                    the board game in Java, with captures, the superko rule, and
+                    territory scoring; made for a class
+                  </p>
                 </div>
               </li>
             </ul>
           </div>
 
           <!-- EXPERIENCE -->
-          <div class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+          <div
+            class="tab-panel"
+            id="panel-experience"
+            role="tabpanel"
+            aria-labelledby="tab-experience"
+            hidden
+          >
             <ul class="entries">
               <li>
                 <time>2026–</time>
                 <div>
                   Undergraduate researcher, UC Santa Barbara
-                  <p>building a simulation to test traction control for Gaucho Racing’s Formula SAE car</p>
+                  <p>
+                    building a simulation to test traction control for Gaucho
+                    Racing’s Formula SAE car
+                  </p>
                 </div>
               </li>
               <li>
                 <time>2026</time>
                 <div>
                   Engineering intern, Cypress Battery
-                  <p>built and tested drone battery packs to find the best-performing configurations</p>
+                  <p>
+                    built and tested drone battery packs to find the
+                    best-performing configurations
+                  </p>
                 </div>
               </li>
               <li>
                 <time>2025–26</time>
                 <div>
-                  Software captain, <a href="https://github.com/frc971" target="_blank" rel="noopener">FRC Team 971</a>
-                  <p>led a 10k-line rewrite from C++ to Java, after studying code from 20+ top teams</p>
+                  Software captain,
+                  <a
+                    href="https://github.com/frc971"
+                    target="_blank"
+                    rel="noopener"
+                    >FRC Team 971</a
+                  >
+                  <p>
+                    led a 10k-line rewrite from C++ to Java, after studying code
+                    from 20+ top teams
+                  </p>
                 </div>
               </li>
               <li>
                 <time>2022–25</time>
                 <div>
-                  Software member, <a href="https://github.com/frc971" target="_blank" rel="noopener">FRC Team 971</a>
-                  <p>wrote C++ control code for the robot’s turret, intake, and catapult, and the first version of our swerve drive control loop</p>
+                  Software member,
+                  <a
+                    href="https://github.com/frc971"
+                    target="_blank"
+                    rel="noopener"
+                    >FRC Team 971</a
+                  >
+                  <p>
+                    wrote C++ control code for the robot’s turret, intake, and
+                    catapult, and the first version of our swerve drive control
+                    loop
+                  </p>
                 </div>
               </li>
             </ul>
           </div>
 
           <!-- NOW -->
-          <div class="tab-panel" id="panel-now" role="tabpanel" aria-labelledby="tab-now" hidden>
+          <div
+            class="tab-panel"
+            id="panel-now"
+            role="tabpanel"
+            aria-labelledby="tab-now"
+            hidden
+          >
             <div class="prose">
               <p>
-                I’m in my first year at UC Santa Barbara. This month I started building a
-                simulation to test traction control for Gaucho Racing’s Formula SAE car.
+                I’m in my first year at UC Santa Barbara. This month I started
+                building a simulation to test traction control for Gaucho
+                Racing’s Formula SAE car.
               </p>
-              <p>Outside of that, I hike, backpack, and play pickleball and ping pong.</p>
+              <p>
+                Outside of that, I hike, backpack, and play pickleball and ping
+                pong.
+              </p>
               <p class="note">Updated December 2026</p>
             </div>
           </div>
@@ -318,9 +418,7 @@
       </section>
 
       <footer>
-        <p>
-          Set in EB Garamond and Alegreya SC. Vanilla JS, no tracking.
-        </p>
+        <p>Set in EB Garamond and Alegreya SC. Vanilla JS, no tracking.</p>
         <p>© 2026 Nikolai Sohmers</p>
       </footer>
     </main>
