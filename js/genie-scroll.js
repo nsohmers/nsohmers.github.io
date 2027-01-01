@@ -77,8 +77,8 @@ function createPinch() {
   const leftBorder = document.getElementById("genie-left-border");
   const rightBorder = document.getElementById("genie-right-border");
   const bentEngraving = document.getElementById("engraving-genie");
-  // Looked up each time because the tabs replace their content.
-  const findLeaves = () => [...document.querySelectorAll(LEAVES)];
+  // Looked up once: the tabs only show and hide panels that are already here.
+  const leaves = [...document.querySelectorAll(LEAVES)];
 
   const clear = () => {
     // Empty paths should hide this too, but Firefox ignores them during the
@@ -86,7 +86,7 @@ function createPinch() {
     bentEngraving.hidden = true;
     for (const path of [leftPath, rightPath, leftBorder, rightBorder])
       path.setAttribute("d", "");
-    for (const element of findLeaves())
+    for (const element of leaves)
       element.style.removeProperty("transform");
   };
 
@@ -105,7 +105,6 @@ function createPinch() {
     const weightAt = (y) => falloff(y - height / 2, radius);
 
     // Measure every leaf before writing any styles, to avoid layout thrash.
-    const leaves = findLeaves();
     const scales = leaves.map((element) => {
       const rect = element.getBoundingClientRect();
       return 1 - 2 * amount * weightAt((rect.top + rect.bottom) / 2);

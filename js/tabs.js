@@ -1,15 +1,16 @@
-// htmx loads the panel. This file keeps the tab state, keyboard, and URL in sync.
+// Shows the selected tab's panel and keeps the keyboard and URL in sync.
+// Each tab's aria-controls names its panel, and its href is its #hash.
 const list = document.querySelector(".tab-list");
-const panel = document.getElementById("tab-panel");
 
-if (list && panel) {
+if (list) {
   const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const panelOf = (tab) =>
+    document.getElementById(tab.getAttribute("aria-controls"));
 
   // The previous and next links under the panel, named after the tabs.
   const pager = document.querySelector(".tab-pager");
   const steps = pager ? [...pager.querySelectorAll("button")] : [];
   let current = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
-  let moveFocus = false;
 
   const updatePager = () => {
     for (const button of steps) {
@@ -19,61 +20,42 @@ if (list && panel) {
     }
   };
 
+  const select = (tab) => {
+    // Slide the content in from the side the new tab is on.
+    const next = tabs.indexOf(tab);
+    const from = next === current ? 0 : next > current ? 14 : -14;
+    panelOf(tab).style.setProperty("--from", `${from}px`);
+    current = next;
+
+    for (const t of tabs) {
+      t.setAttribute("aria-selected", String(t === tab));
+      t.tabIndex = t === tab ? 0 : -1;
+      panelOf(t).hidden = t !== tab;
+    }
+    history.replaceState(history.state, "", tab.hash);
+    updatePager();
+  };
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", (event) => {
+      // Let the browser open new tabs and windows, or download.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      select(tab);
+    });
+  }
+
   for (const button of steps) {
     button.addEventListener("click", () => {
       const target = tabs[current + Number(button.dataset.step)];
       if (!target) return;
-      moveFocus = true;
-      target.click();
+      select(target);
+      // The pressed button may now be hidden, so focus moves to the tab.
+      target.focus({ preventScroll: true });
+      if (list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: "start" });
     });
   }
   updatePager();
-
-  const select = (tab) => {
-    for (const t of tabs) {
-      t.setAttribute("aria-selected", String(t === tab));
-      t.tabIndex = t === tab ? 0 : -1;
-    }
-    panel.setAttribute("aria-labelledby", tab.id);
-    history.replaceState(history.state, "", `#${tab.dataset.tab}`);
-
-    // Slide the content in from the side the new tab is on.
-    const next = tabs.indexOf(tab);
-    const from = next === current ? 0 : next > current ? 14 : -14;
-    panel.style.setProperty("--from", `${from}px`);
-    current = next;
-    updatePager();
-
-    // The pressed link may now be hidden, so focus moves to the tab.
-    if (moveFocus) {
-      moveFocus = false;
-      tab.focus({ preventScroll: true });
-      if (list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: "start" });
-    }
-  };
-
-  // Load every tab in the background, so that switching needs no network wait.
-  // If one hasn't arrived or failed, htmx requests it on click as usual.
-  const loaded = new Map();
-  for (const tab of tabs) {
-    fetch(tab.href, { priority: "low" })
-      .then((response) => (response.ok ? response.text() : null))
-      .then((html) => html && loaded.set(tab, html))
-      .catch(() => {});
-  }
-  list.addEventListener("htmx:beforeRequest", (event) => {
-    const tab = event.detail.elt;
-    if (!loaded.has(tab)) return;
-    event.preventDefault();
-    htmx.swap(panel, loaded.get(tab), { swapStyle: "innerHTML" });
-    select(tab);
-  });
-
-  // Runs only after the content has loaded, so a failed request changes nothing.
-  panel.addEventListener("htmx:afterSwap", (event) => {
-    const tab = event.detail.requestConfig?.elt;
-    if (tabs.includes(tab)) select(tab);
-  });
 
   list.addEventListener("keydown", (event) => {
     const i = tabs.indexOf(document.activeElement);
@@ -96,9 +78,9 @@ if (list && panel) {
 
   // Open the tab named in the URL, such as /#experience.
   const openFromHash = () => {
-    const tab = tabs.find((t) => `#${t.dataset.tab}` === location.hash);
-    if (window.htmx && tab && tab.getAttribute("aria-selected") !== "true") tab.click();
+    const tab = tabs.find((t) => t.hash === location.hash);
+    if (tab && tab !== tabs[current]) select(tab);
   };
-  document.addEventListener("DOMContentLoaded", openFromHash);
+  openFromHash();
   window.addEventListener("hashchange", openFromHash);
 }

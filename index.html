@@ -75,11 +75,12 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="tabs.css" />
     <link rel="stylesheet" href="engraving.css" />
-    <meta
-      name="htmx-config"
-      content='{"historyEnabled":false,"includeIndicatorStyles":false}'
-    />
-    <script src="js/htmx.min.js" defer></script>
+    <noscript>
+      <style>
+        .tab-panel[hidden] { display: block; }
+        .tab-row, .tab-pager { display: none; }
+      </style>
+    </noscript>
     <script type="module" src="js/tabs.js"></script>
     <script type="module" src="js/engraving.js"></script>
     <script type="module" src="js/main.js"></script>
@@ -177,125 +178,138 @@
 
       <section class="tabs" aria-label="Projects, experience, and now">
         <div class="tab-row">
-          <div
-            class="tab-list"
-            role="tablist"
-            aria-label="Sections"
-            hx-target="#tab-panel"
-            hx-swap="innerHTML"
-            hx-sync="this:replace"
-          >
+          <div class="tab-list" role="tablist" aria-label="Sections">
             <a
               class="tab"
               id="tab-projects"
               role="tab"
-              data-tab="projects"
               aria-selected="true"
-              aria-controls="tab-panel"
-              href="tabs/projects.html"
-              hx-get="tabs/projects.html"
+              aria-controls="panel-projects"
+              href="#projects"
               ><span>projects</span></a
             >
             <a
               class="tab"
               id="tab-experience"
               role="tab"
-              data-tab="experience"
               aria-selected="false"
-              aria-controls="tab-panel"
+              aria-controls="panel-experience"
               tabindex="-1"
-              href="tabs/experience.html"
-              hx-get="tabs/experience.html"
+              href="#experience"
               ><span>experience</span></a
             >
             <a
               class="tab"
               id="tab-now"
               role="tab"
-              data-tab="now"
               aria-selected="false"
-              aria-controls="tab-panel"
+              aria-controls="panel-now"
               tabindex="-1"
-              href="tabs/now.html"
-              hx-get="tabs/now.html"
+              href="#now"
               ><span>now</span></a
             >
           </div>
         </div>
         <div class="tab-box">
-          <div
-            class="tab-panel"
-            id="tab-panel"
-            role="tabpanel"
-            aria-labelledby="tab-projects"
-          >
-            <!-- Same as tabs/projects.html; change both together. -->
+          <!-- Each panel belongs to the tab whose aria-controls names it. Don't use
+               a tab's #hash as an id, or the browser will jump to it. -->
+          <!-- To add an entry, copy this into a list below:
+            <li>
+              <time>YEAR</time>
+              <div>
+                <a href="https://" target="_blank" rel="noopener">Name</a>
+                <p>description</p>
+              </div>
+            </li>
+          -->
+
+          <!-- PROJECTS -->
+          <div class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
             <ul class="entries">
               <li>
                 <time>2026</time>
                 <div>
-                  <a href="https://github.com/nsohmers/flight-control" target="_blank" rel="noopener"
-                    >Rocket flight control</a
-                  >
-                  <p>
-                    porting the Gaucho Rocket Project’s flight control from
-                    Python to C for an STM32: Kalman filters, LQR, and roll
-                    control
-                  </p>
+                  <a href="https://github.com/nsohmers/flight-control" target="_blank" rel="noopener">Rocket flight control</a>
+                  <p>porting the Gaucho Rocket Project’s flight control from Python to C for an STM32: Kalman filters, LQR, and roll control</p>
                 </div>
               </li>
               <li>
                 <time>2026</time>
                 <div>
-                  <a href="https://github.com/jamespeilunli/leaf-learning" target="_blank" rel="noopener"
-                    >Leaf Learning</a
-                  >
-                  <p>
-                    a web app that turns a broad topic into a concept map; won
-                    Best Presentation among 15+ teams at a hackathon at Stanford
-                  </p>
+                  <a href="https://github.com/jamespeilunli/leaf-learning" target="_blank" rel="noopener">Leaf Learning</a>
+                  <p>a web app that turns a broad topic into a concept map; won Best Presentation among 15+ teams at a hackathon at Stanford</p>
                 </div>
               </li>
               <li>
                 <time>2025</time>
                 <div>
                   Game piece detection
-                  <p>
-                    a YOLO model for FRC Team 971, trained to help the robot
-                    pick up game pieces; ran at 60 FPS in testing on an NVIDIA
-                    Orin
-                  </p>
+                  <p>a YOLO model for FRC Team 971, trained to help the robot pick up game pieces; ran at 60 FPS in testing on an NVIDIA Orin</p>
                 </div>
               </li>
               <li>
                 <time>2024</time>
                 <div>
-                  <a
-                    href="https://github.com/maxstrid/2024-space-apps-challenge"
-                    target="_blank"
-                    rel="noopener"
-                    >Quake detection</a
-                  >
-                  <p>
-                    my team’s way to find quakes in NASA data, modeling the
-                    ground as a damped string; I presented it, and we placed
-                    third of 30+
-                  </p>
+                  <a href="https://github.com/maxstrid/2024-space-apps-challenge" target="_blank" rel="noopener">Quake detection</a>
+                  <p>my team’s way to find quakes in NASA data, modeling the ground as a damped string; I presented it, and we placed third of 30+</p>
                 </div>
               </li>
               <li>
                 <time>2024</time>
                 <div>
                   <a href="https://github.com/nsohmers/Java-Go-Game" target="_blank" rel="noopener">Go</a>
-                  <p>
-                    the board game in Java, with captures, the superko rule, and
-                    territory scoring; made for a class
-                  </p>
+                  <p>the board game in Java, with captures, the superko rule, and territory scoring; made for a class</p>
                 </div>
               </li>
             </ul>
           </div>
-          <!-- Outside #tab-panel, because htmx replaces everything in it. -->
+
+          <!-- EXPERIENCE -->
+          <div class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+            <ul class="entries">
+              <li>
+                <time>2026–</time>
+                <div>
+                  Undergraduate researcher, UC Santa Barbara
+                  <p>building a simulation to test traction control for Gaucho Racing’s Formula SAE car</p>
+                </div>
+              </li>
+              <li>
+                <time>2026</time>
+                <div>
+                  Engineering intern, Cypress Battery
+                  <p>built and tested drone battery packs to find the best-performing configurations</p>
+                </div>
+              </li>
+              <li>
+                <time>2025–26</time>
+                <div>
+                  Software captain, <a href="https://github.com/frc971" target="_blank" rel="noopener">FRC Team 971</a>
+                  <p>led a 10k-line rewrite from C++ to Java, after studying code from 20+ top teams</p>
+                </div>
+              </li>
+              <li>
+                <time>2022–25</time>
+                <div>
+                  Software member, <a href="https://github.com/frc971" target="_blank" rel="noopener">FRC Team 971</a>
+                  <p>wrote C++ control code for the robot’s turret, intake, and catapult, and the first version of our swerve drive control loop</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- NOW -->
+          <div class="tab-panel" id="panel-now" role="tabpanel" aria-labelledby="tab-now" hidden>
+            <div class="prose">
+              <p>
+                I’m in my first year at UC Santa Barbara. This month I started building a
+                simulation to test traction control for Gaucho Racing’s Formula SAE car.
+              </p>
+              <p>Outside of that, I hike, backpack, and play pickleball and ping pong.</p>
+              <p class="note">Updated December 2026</p>
+            </div>
+          </div>
+
           <nav class="tab-pager" aria-label="Previous and next section">
             <button type="button" data-step="-1" hidden>←<span></span></button>
             <button type="button" data-step="1" hidden><span></span>→</button>
@@ -305,8 +319,7 @@
 
       <footer>
         <p>
-          Set in EB Garamond and Alegreya SC. Plain HTML, CSS, and JavaScript,
-          plus htmx for the tabs. No tracking.
+          Set in EB Garamond and Alegreya SC. Vanilla JS, no tracking.
         </p>
         <p>© 2026 Nikolai Sohmers</p>
       </footer>
