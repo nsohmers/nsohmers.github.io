@@ -45,7 +45,7 @@
   --dark-ink: #e9e6e1;
   --dark-name: #b0aaa0;
   --dark-muted: #9c978f;
-  --dark-accent: #ebb565; /* golden hour */
+  --dark-accent: #8dbfb6; /* sea glass; was #ebb565, golden hour */
   --dark-highlight: #322f29;
   --dark-rule: #77736d;
   --dark-backdrop: #1a1917;
@@ -55,7 +55,7 @@
   --ink: var(--light-ink);
   --name-color: #4a453e;
   --muted: #6b655c;
-  --accent: #8c5a0c; /* golden hour, darkened to stay readable */
+  --accent: #2a6863; /* sea glass, darkened to stay readable; was #8c5a0c, golden hour */
   --highlight: #e0d6c8;
   --rule: #cbbfb1;
   --backdrop: #e6ddd2;
